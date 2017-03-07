@@ -1,3 +1,17 @@
+lib_LTLIBRARIES = libviciwrapper.la
+libviciwrapper_la_SOURCES = \
+        command.c command.h \
+        commands/ipsec_api.h \
+        commands/initiate4ipsec.c \
+        commands/terminate4ipsec.c \
+        commands/load_conns4ipsec.c \
+        commands/load_creds4ipsec.c \
+        swanctl.h
+libviciwrapper_la_LIBADD = \
+        $(top_builddir)/src/libcharon/plugins/vici/libvici.la \
+        $(top_builddir)/src/libstrongswan/libstrongswan.la
+include_HEADERS=commands/ipsec_api.h $(top_builddir)/src/libcharon/plugins/vici/libvici.h
+
 sbin_PROGRAMS = swanctl
 
 swanctl_SOURCES = \
@@ -32,6 +46,8 @@ swanctl_LDADD = \
 	$(PTHREADLIB) $(ATOMICLIB) $(DLLIB)
 
 swanctl.o :		$(top_builddir)/config.status
+
+swanctl_CFLAGS = $(AM_CFLAGS)
 
 AM_CPPFLAGS = \
 	-I$(top_srcdir)/src/libstrongswan \

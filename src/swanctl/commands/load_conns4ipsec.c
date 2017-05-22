@@ -148,6 +148,7 @@ char markbuf[32];
 bool find_mark = false;
 char childbuf[128];
 bool find_child = false;
+char ikebuf[128];
 
 /**
  * Translate setting key/values from a section into vici key-values/lists
@@ -242,6 +243,8 @@ static bool load_conn(vici_conn_t *conn, settings_t *cfg,
 	char buf[128];
 
 	snprintf(buf, sizeof(buf), "%s.%s", "connections", section);
+
+	strncpy(ikebuf, section, strlen(section));
 
 	req = vici_begin("load-conn");
 
@@ -436,15 +439,17 @@ int load_conns_cfg(vici_conn_t *conn, command_format_options_t format,
 	return EINVAL;
 }
 
-int load_conns(vici_conn_t *conn, char* conf_suffix, char* cur_ip, char** child, char** mark)
+int load_conns(vici_conn_t *conn, char* conf_suffix, char* cur_ip, char** ike,
+		char** child, char** mark)
 {
 	command_format_options_t format = COMMAND_FORMAT_PRETTY; //COMMAND_FORMAT_RAW
 	settings_t *cfg;
 	int ret;
 	g_cur_ip = cur_ip;
 
-	// clean childbuf everytime entry loading conf
+	// clean both ikebuf and childbuf everytime entry loading conf
 	memset(childbuf, 0, sizeof(childbuf)/sizeof(char));
+	memset(ikebuf, 0, sizeof(ikebuf)/sizeof(char));
 
 	char conf_file[256];
 	if (strlen(SWANCTL_CONF) >= CONF_FILE_MAXLEN) {
@@ -474,17 +479,19 @@ int load_conns(vici_conn_t *conn, char* conf_suffix, char* cur_ip, char** child,
 
 	cfg->destroy(cfg);
 
+	// passing info parsed from conf file back to ipsec plugin
 	if (find_child) {
-		fprintf(stderr, "assign buf to child\n");
+		fprintf(stderr, "assign buf to child %s\n", childbuf);
 		*child = childbuf;
 		find_child = false;
 	}
-
 	if (find_mark) {
-		fprintf(stderr, "assign buf to mark\n");
+		fprintf(stderr, "assign buf to mark %s\n", markbuf);
 		*mark = markbuf;
 		find_mark = false;
 	}
+	*ike = ikebuf;
+	fprintf(stderr, "assign buf to conn %s\n", ikebuf);
 
 	return ret;
 }

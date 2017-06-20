@@ -37,7 +37,7 @@
 #define CONF_FILE_MAXLEN 200
 #define CONF_SUFFIX_MAXLEN 56
 
-int load_conns(vici_conn_t *conn, char* conf_suffix, char* cur_ip, char** ike,
+int load_conns(vici_conn_t *conn, char* conf_suffix, char* cur_ip,char *remote_ip, char** ike,
 		char** child, char** mark);
 int load_creds(vici_conn_t *conn, char* conf_suffix);
 int initiate(vici_conn_t *conn, char* child);

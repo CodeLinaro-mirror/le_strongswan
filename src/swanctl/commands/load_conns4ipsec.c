@@ -26,6 +26,7 @@
 
 
 char* g_cur_ip = NULL;
+char* g_remote_ip=NULL;
 /**
  * Check if we should handle a key as a list of comma separated values
  */
@@ -255,6 +256,10 @@ static bool load_conn(vici_conn_t *conn, settings_t *cfg,
 	vici_begin_list(req,"local_addrs");    
 	vici_add_list_itemf(req,"%s", g_cur_ip); 
 	vici_end_list(req);
+	
+	vici_begin_list(req,"remote_addrs");
+	vici_add_list_itemf(req,"%s", g_remote_ip);
+	vici_end_list(req);
 
 	if (!add_key_values(req, cfg, buf) ||
 		!add_sections(req, cfg, buf))
@@ -439,14 +444,14 @@ int load_conns_cfg(vici_conn_t *conn, command_format_options_t format,
 	return EINVAL;
 }
 
-int load_conns(vici_conn_t *conn, char* conf_suffix, char* cur_ip, char** ike,
+int load_conns(vici_conn_t *conn, char* conf_suffix, char* cur_ip, char* remote_ip,char** ike,
 		char** child, char** mark)
 {
 	command_format_options_t format = COMMAND_FORMAT_PRETTY; //COMMAND_FORMAT_RAW
 	settings_t *cfg;
 	int ret;
 	g_cur_ip = cur_ip;
-
+	g_remote_ip = remote_ip;
 	// clean both ikebuf and childbuf everytime entry loading conf
 	memset(childbuf, 0, sizeof(childbuf)/sizeof(char));
 	memset(ikebuf, 0, sizeof(ikebuf)/sizeof(char));

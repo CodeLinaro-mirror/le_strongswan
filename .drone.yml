@@ -1,0 +1,11 @@
+build:
+  image: teaci/msys$$arch
+  pull: true
+  shell: mingw$$arch
+  commands:
+    - TEST=win$$arch MONOLITHIC=yes ./scripts/test.sh
+
+matrix:
+  arch:
+    - 64
+    - 32

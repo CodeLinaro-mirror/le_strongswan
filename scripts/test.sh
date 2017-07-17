@@ -67,6 +67,8 @@ win*)
 	# no make check for Windows binaries unless we run on a windows host
 	if test "$DRONE" != "true"; then
 		TARGET=
+	else
+		CFLAGS="$CFLAGS -DWINDOWS_TEMP_DIR=\"C:\\\\users\\\\root\\\\Temp\""
 	fi
 	CFLAGS="$CFLAGS -mno-ms-bitfields"
 	DEPS="gcc-mingw-w64-base"

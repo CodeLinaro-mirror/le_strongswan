@@ -23,7 +23,7 @@
 #include <collections/linked_list.h>
 
 #ifdef WIN32
-static char *path = "C:\\Windows\\Temp\\strongswan-settings-test";
+static char *path = WINDOWS_TMP_DIR "\\strongswan-settings-test";
 #else
 static char *path = "/tmp/strongswan-settings-test";
 #endif
@@ -548,8 +548,8 @@ START_TEST(test_key_value_enumerator)
 END_TEST
 
 #ifdef WIN32
-# define include1 "C:\\Windows\\Temp\\strongswan-settings-test-include1"
-# define include2 "C:\\Windows\\Temp\\strongswan-settings-test-include2"
+# define include1 WINDOWS_TMP_DIR "\\strongswan-settings-test-include1"
+# define include2 WINDOWS_TMP_DIR "\\strongswan-settings-test-include2"
 #else
 # define include1 "/tmp/strongswan-settings-test-include1"
 # define include2 "/tmp/strongswan-settings-test-include2"

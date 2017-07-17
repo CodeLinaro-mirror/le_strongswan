@@ -872,7 +872,7 @@ START_TEST(test_chunk_map)
 {
 	chunk_t *map, contents = chunk_from_chars(0x01,0x02,0x03,0x04,0x05);
 #ifdef WIN32
-	char *path = "C:\\Windows\\Temp\\strongswan-chunk-map-test";
+	char *path = WINDOWS_TMP_DIR "\\strongswan-chunk-map-test";
 #else
 	char *path = "/tmp/strongswan-chunk-map-test";
 #endif
@@ -913,7 +913,7 @@ START_TEST(test_chunk_from_fd_file)
 {
 	chunk_t in, contents = chunk_from_chars(0x01,0x02,0x03,0x04,0x05);
 #ifdef WIN32
-	char *path = "C:\\Windows\\Temp\\strongswan-chunk-fd-test";
+	char *path = WINDOWS_TMP_DIR "\\strongswan-chunk-fd-test";
 #else
 	char *path = "/tmp/strongswan-chunk-fd-test";
 #endif

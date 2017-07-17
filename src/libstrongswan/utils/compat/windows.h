@@ -39,6 +39,14 @@
 /* used by Windows API, but we have our own */
 #undef CALLBACK
 
+/**
+ * Directory for temporary files e.g. during tests, we could evaluate
+ * the TEMP environment variable, but this is simpler
+ */
+#ifndef WINDOWS_TMP_DIR
+#define WINDOWS_TMP_DIR "C:\\Windows\\Temp"
+#endif
+
 /* UID/GID types for capabilities, even if not supported */
 typedef u_int uid_t;
 typedef u_int gid_t;

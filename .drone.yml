@@ -3,6 +3,7 @@ build:
   pull: true
   shell: mingw$$arch
   commands:
+    - env
     - TEST=win$$arch MONOLITHIC=yes ./scripts/test.sh
 
 matrix:

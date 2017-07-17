@@ -270,6 +270,7 @@ bool chunk_from_fd(int fd, chunk_t *out)
 	buf = malloc(bufsize);
 	if (!buf)
 	{	/* for huge files */
+		fprintf(stderr, "malloc failed: %s\n", strerror(errno));
 		return FALSE;
 	}
 
@@ -279,11 +280,13 @@ bool chunk_from_fd(int fd, chunk_t *out)
 #ifdef WIN32
 		if (len == -1 && errno == EBADF)
 		{	/* operating on a Winsock socket? */
+			fprintf(stderr, "initial read failed: %s\n", strerror(errno));
 			len = recv(fd, buf + total, bufsize - total, 0);
 		}
 #endif
 		if (len < 0)
 		{
+			fprintf(stderr, "read failed: %s\n", strerror(errno));
 			free(buf);
 			return FALSE;
 		}
@@ -298,6 +301,7 @@ bool chunk_from_fd(int fd, chunk_t *out)
 			tmp = realloc(buf, bufsize);
 			if (!tmp)
 			{
+				fprintf(stderr, "realloc failed: %s\n", strerror(errno));
 				free(buf);
 				return FALSE;
 			}
@@ -354,11 +358,13 @@ chunk_t *chunk_map(char *path, bool wr)
 
 	if (chunk->fd == -1)
 	{
+		fprintf(stderr, "failed to open: %s\n", strerror(errno));
 		free(chunk);
 		return NULL;
 	}
 	if (fstat(chunk->fd, &sb) == -1)
 	{
+		fprintf(stderr, "fstat failed: %s\n", strerror(errno));
 		tmp = errno;
 		chunk_unmap(&chunk->public);
 		errno = tmp;
@@ -385,6 +391,7 @@ chunk_t *chunk_map(char *path, bool wr)
 	if (!chunk_from_fd(chunk->fd, &chunk->public))
 	{
 		tmp = errno;
+		fprintf(stderr, "chunk from fd failed: %s\n", strerror(errno));
 		chunk_unmap(&chunk->public);
 		errno = tmp;
 		return NULL;

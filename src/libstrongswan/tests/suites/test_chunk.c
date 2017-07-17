@@ -876,11 +876,12 @@ START_TEST(test_chunk_map)
 #else
 	char *path = "/tmp/strongswan-chunk-map-test";
 #endif
-
+fprintf(stderr, "\n=== opening %s\n\n", path);
 	ck_assert(chunk_write(contents, path, 022, TRUE));
 
 	/* read */
 	map = chunk_map(path, FALSE);
+if (!map) fprintf(stderr, "chunk_map failed: %s\n", strerror(errno));
 	ck_assert(map != NULL);
 	ck_assert_msg(chunk_equals(*map, contents), "%B", map);
 	/* altering mapped chunk should not hurt */

@@ -68,8 +68,10 @@ win*)
 	if test "$DRONE" != "true"; then
 		TARGET=
 	else
-		CFLAGS="$CFLAGS -DWINDOWS_TEMP_DIR=\"C:\\\\users\\\\root\\\\Temp\""
+		CFLAGS="$CFLAGS -DWINDOWS_TMP_DIR=\"\\\"C:\\\\\\\\users\\\\\\\\root\\\\\\\\Temp\\\"\""
 	fi
+	export TESTS_RUNNERS=libstrongswan
+	export TESTS_SUITES=bio_reader
 	CFLAGS="$CFLAGS -mno-ms-bitfields"
 	DEPS="gcc-mingw-w64-base"
 	case "$TEST" in
@@ -80,7 +82,7 @@ win*)
 		DEPS="gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 mingw-w64-x86-64-dev $DEPS"
 		CC="x86_64-w64-mingw32-gcc"
 		# apply patch to MinGW headers
-		if test -z "$1"; then
+		if test "$DRONE" != "true" -a -z "$1"; then
 			sudo patch -f -p 4 -d /usr/share/mingw-w64/include < src/libcharon/plugins/kernel_wfp/mingw-w64-4.8.1.diff
 		fi
 		;;
@@ -175,6 +177,9 @@ esac
 
 echo "$ make $TARGET"
 make -j4 $TARGET || exit $?
+make install || exit $?
+export TESTS_SUITES=chunk
+strace src/libstrongswan/tests/.libs/tests || exit $?
 
 case "$TEST" in
 apidoc)

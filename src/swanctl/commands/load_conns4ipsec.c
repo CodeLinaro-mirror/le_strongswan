@@ -175,7 +175,7 @@ static bool add_key_values(vici_req_t *req, settings_t *cfg, char *section)
 		}
 		else
 		{
-			if ((!find_mark) && (0 == g_strcmp0("mark_in", key))) {
+			if ((!find_mark) && (0 == strncmp("mark_in", key, sizeof("mark_in")))) {
 				strncpy(markbuf, value, strlen(value));
 				find_mark= true;
 			}
@@ -210,7 +210,7 @@ static bool add_sections(vici_req_t *req, settings_t *cfg, char *section)
 		vici_begin_section(req, name);
 		snprintf(buf, sizeof(buf), "%s.%s", section, name);
 		fprintf(stderr, "add section %s %s\n", section, name);
-		if ((!find_child) && g_str_has_suffix(section, "children")) {
+		if ((!find_child) && strstr(section, "children")) {
 			strncpy(childbuf, name, strlen(name));
 			fprintf(stderr, "find child %s\n", childbuf);
 			find_child = true;

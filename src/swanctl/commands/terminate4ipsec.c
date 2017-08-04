@@ -39,17 +39,11 @@
 #define PART_CHILD 1
 #define PART_IKE 2
 
-int terminate(vici_conn_t *conn, const char* name)
-{
-	//part_terminate(conn, PART_CHILD, "home_v4");
-	return part_terminate(conn, PART_IKE, name);
-}
-
 int part_terminate(vici_conn_t *conn, int part, const char* name)
 {
 	vici_req_t *req;
 	vici_res_t *res;
-	char *arg, *child = NULL, *ike = NULL;
+	const char *arg, *child = NULL, *ike = NULL;
 	int ret = 0, level = 1;
 
 	if (part == PART_CHILD)
@@ -90,4 +84,9 @@ int part_terminate(vici_conn_t *conn, int part, const char* name)
 	}
 	vici_free_res(res);
 	return ret;
+}
+
+int terminate(vici_conn_t *conn, const char* name)
+{
+        return part_terminate(conn, PART_IKE, name);
 }
